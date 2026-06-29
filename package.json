@@ -1,0 +1,16 @@
+{
+  "name": "status-code-map-doctor",
+  "version": "0.1.0",
+  "description": "Audit API docs for HTTP status code maps, stable error codes, retry guidance, auth/rate-limit responses, examples, and troubleshooting coverage.",
+  "type": "module",
+  "bin": { "status-code-map-doctor": "./bin/status-code-map-doctor.js" },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --test && node bin/status-code-map-doctor.js examples/good --profile strict --fail-on-warning && sh -c 'node bin/status-code-map-doctor.js examples/bad --fail-on-error >/tmp/status-code-map-bad.txt; test $? -eq 1'"
+  },
+  "keywords": ["api", "http", "status-codes", "error-codes", "documentation", "retry", "cli"],
+  "author": "funnyhcat-dotcom",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "files": ["bin", "src", "examples", "docs", "README.md", "LICENSE"]
+}
